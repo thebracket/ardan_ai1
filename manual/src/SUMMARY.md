@@ -40,3 +40,8 @@
     - [Improving Your Prompt](./bookstore/agentskills/prompt1.md)
     - [Plan File](./bookstore/agentskills/prompt2.md)
     - [Roast my Plan](./bookstore/agentskills/prompt3.md)
+    - [Grilling Time](./bookstore/agentskills/prompt4.md)
+    - [Updating the Plan](./bookstore/agentskills/prompt5.md)
+    - [Planning Steps](./bookstore/agentskills/prompt6.md)
+  - [Bookstore: Third Try](./bookstore/third_try/third_try.md)
+

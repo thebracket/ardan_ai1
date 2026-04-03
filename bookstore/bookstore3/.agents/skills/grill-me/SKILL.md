@@ -16,3 +16,5 @@ Ask the questions one at a time.
 If a question can be answered by exploring the codebase, explore the codebase instead.
 
 As decisions are made, APPEND the detail to a `# DECISIONS` section at the end of the `PLAN.md` file.
+
+Important: use the `request_user_input` tool for questions.
