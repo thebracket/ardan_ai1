@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="layout">
+    <section class="card">
+      <div class="inline-actions" style="justify-content: space-between;">
+        <div>
+          <h2>Edit Author</h2>
+          <p class="meta">Author #{{ detail.author.id }}</p>
+        </div>
+        <a class="button" href="/admin/authors">Back to authors</a>
+      </div>
+
+      <form method="post" action="/admin/authors/{{ detail.author.id }}/update" class="form-grid">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" value="{{ detail.author.name }}" required>
+        </div>
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">Save author</button>
+        </div>
+      </form>
+
+      <form method="post" action="/admin/authors/{{ detail.author.id }}/delete" style="margin-top: 1rem;">
+        <button class="button button-danger" type="submit">Delete author</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Associated Books</h2>
+      <div class="list">
+        {% if detail.books.is_empty() %}
+          <p class="empty">This author is not currently linked to any books.</p>
+        {% else %}
+          {% for book in detail.books %}
+            <article class="list-item inline-actions" style="justify-content: space-between;">
+              <div>
+                <h3>{{ book.title }}</h3>
+                <p class="meta">Book #{{ book.id }}</p>
+              </div>
+              <a class="button" href="/admin/books/{{ book.id }}">Open book</a>
+            </article>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </section>
+  </div>
+{% endblock %}

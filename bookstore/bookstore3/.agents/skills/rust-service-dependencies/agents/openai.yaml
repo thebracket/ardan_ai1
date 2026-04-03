@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust Service Dependencies"
+  short_description: "Apply Rust dependency selection rules"
+  default_prompt: "Use $rust-service-dependencies to apply Rust service dependency selection, audit, and feature-hygiene rules."

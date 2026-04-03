@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust Service Concurrency"
+  short_description: "Apply Rust actor and channel rules"
+  default_prompt: "Use $rust-service-concurrency to apply Rust service actor, channel, and synchronization rules."

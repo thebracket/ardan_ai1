@@ -1,0 +1,70 @@
+[workspace]
+members = [
+    "crates/bookstore-domain",
+    "crates/bookstore-application",
+    "crates/bookstore-infra-sqlite",
+    "crates/bookstore-web",
+    "crates/bookstore-server",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+rust-version = "1.86"
+version = "0.1.0"
+
+[workspace.dependencies]
+argon2 = "0.5.3"
+askama = "0.14.0"
+async-trait = "0.1.89"
+axum = { version = "0.8.6", features = ["form", "http1", "macros", "tokio"] }
+axum-extra = { version = "0.10.3", features = ["cookie"] }
+base64 = "0.22.1"
+dotenvy = "0.15.7"
+hmac = "0.12.1"
+http = "1.3.1"
+http-body-util = "0.1.3"
+opentelemetry = "0.31.0"
+opentelemetry-otlp = { version = "0.31.0", features = ["grpc-tonic"] }
+opentelemetry_sdk = { version = "0.31.0", features = ["rt-tokio"] }
+rand = "0.8.5"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.145"
+sha2 = "0.10.9"
+sqlx = { version = "0.8.6", default-features = false, features = ["migrate", "runtime-tokio-rustls", "sqlite", "uuid"] }
+tempfile = "3.23.0"
+thiserror = "2.0.17"
+tokio = { version = "1.48.0", features = ["macros", "rt-multi-thread", "signal"] }
+tower = "0.5.2"
+tower-http = { version = "0.6.6", features = ["trace"] }
+tracing = "0.1.41"
+tracing-opentelemetry = "0.32.0"
+tracing-subscriber = { version = "0.3.20", features = ["env-filter", "fmt", "registry"] }
+uuid = { version = "1.18.1", features = ["serde", "v4"] }
+
+[package]
+edition.workspace = true
+license.workspace = true
+name = "bookstore2"
+publish = false
+rust-version.workspace = true
+version.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+bookstore-application = { path = "crates/bookstore-application" }
+bookstore-domain = { path = "crates/bookstore-domain" }
+bookstore-infra-sqlite = { path = "crates/bookstore-infra-sqlite" }
+bookstore-server = { path = "crates/bookstore-server" }
+bookstore-web = { path = "crates/bookstore-web" }
+axum.workspace = true
+axum-extra.workspace = true
+http-body-util.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+tempfile.workspace = true
+tokio.workspace = true
+tower.workspace = true
+uuid.workspace = true

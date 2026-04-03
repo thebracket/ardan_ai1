@@ -1,0 +1,20 @@
+services:
+  bookstore:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      BOOKSTORE_BIND_ADDR: ${BOOKSTORE_BIND_ADDR:-0.0.0.0:3000}
+      BOOKSTORE_DATABASE_URL: ${BOOKSTORE_DATABASE_URL:-sqlite://data/bookstore.db}
+      BOOKSTORE_DATABASE_MAX_CONNECTIONS: ${BOOKSTORE_DATABASE_MAX_CONNECTIONS:-5}
+      BOOKSTORE_JWT_SECRET: ${BOOKSTORE_JWT_SECRET}
+      BOOKSTORE_ADMIN_COOKIE_NAME: ${BOOKSTORE_ADMIN_COOKIE_NAME:-bookstore_admin}
+      BOOKSTORE_JWT_TTL_SECONDS: ${BOOKSTORE_JWT_TTL_SECONDS:-86400}
+      BOOKSTORE_SECURE_COOKIES: ${BOOKSTORE_SECURE_COOKIES:-false}
+      RUST_LOG: ${RUST_LOG:-info}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-bookstore-server}
+    volumes:
+      - ./data:/app/data

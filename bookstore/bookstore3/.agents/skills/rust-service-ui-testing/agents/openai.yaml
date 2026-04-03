@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust Service UI Testing"
+  short_description: "Run Docker and Playwright UI tests"
+  default_prompt: "Use $rust-service-ui-testing to test changed Rust service user interfaces in Docker with Playwright."

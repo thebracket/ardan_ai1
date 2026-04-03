@@ -1,0 +1,11 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "bookstore-domain"
+rust-version.workspace = true
+version.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+thiserror.workspace = true
+uuid.workspace = true

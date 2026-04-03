@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="layout">
+    <section class="card">
+      <h2>Create Book</h2>
+      <form method="post" action="/admin/books" class="form-grid">
+        <div class="grid">
+          <div>
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" required>
+          </div>
+          <div>
+            <label for="sub_title">Sub-title</label>
+            <input id="sub_title" name="sub_title" type="text">
+          </div>
+          <div>
+            <label for="isbn">ISBN</label>
+            <input id="isbn" name="isbn" type="text">
+          </div>
+        </div>
+        <div>
+          <label for="description">Description</label>
+          <textarea id="description" name="description"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">Create book</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Books</h2>
+      <div class="list">
+        {% if books.is_empty() %}
+          <p class="empty">No books have been added yet.</p>
+        {% else %}
+          {% for book in books %}
+            <article class="list-item">
+              <div class="inline-actions" style="justify-content: space-between;">
+                <div>
+                  <h3>{{ book.title }}</h3>
+                  {% if !book.sub_title.is_empty() %}
+                    <p class="meta">{{ book.sub_title }}</p>
+                  {% endif %}
+                  <p class="meta">ISBN: {{ book.isbn }}</p>
+                </div>
+                <a class="button" href="/admin/books/{{ book.id }}">Edit</a>
+              </div>
+              {% if !book.description.is_empty() %}
+                <p>{{ book.description }}</p>
+              {% endif %}
+              <div class="chip-list">
+                {% for author in book.authors %}
+                  <span class="chip">{{ author.name }}</span>
+                {% endfor %}
+                {% for tag in book.tags %}
+                  <span class="chip">#{{ tag }}</span>
+                {% endfor %}
+              </div>
+            </article>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </section>
+  </div>
+{% endblock %}

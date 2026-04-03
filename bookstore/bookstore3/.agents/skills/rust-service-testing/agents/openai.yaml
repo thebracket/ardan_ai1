@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust Service Testing"
+  short_description: "Apply Rust testing and build rules"
+  default_prompt: "Use $rust-service-testing to apply Rust service testing, fixture, compilation, and linting rules."

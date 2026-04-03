@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust Service Performance Style"
+  short_description: "Apply Rust hot-path and style rules"
+  default_prompt: "Use $rust-service-performance-style to apply Rust service allocation, hot-path, and implementation-style rules."

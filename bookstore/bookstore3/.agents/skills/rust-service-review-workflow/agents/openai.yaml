@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust Service Review Workflow"
+  short_description: "Spawn Thomas for adversarial review"
+  default_prompt: "Use $rust-service-review-workflow to spawn Thomas for adversarial review of recent Rust service changes."

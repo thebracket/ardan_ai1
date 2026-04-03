@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust Service Documentation"
+  short_description: "Apply Rust docs and contract rules"
+  default_prompt: "Use $rust-service-docs to apply Rust service documentation and defensive function-design rules."

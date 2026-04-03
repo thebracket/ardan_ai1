@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust Service Type Safety"
+  short_description: "Apply Rust type and state rules"
+  default_prompt: "Use $rust-service-type-safety to apply Rust service status, newtype, typestate, conversion, and arithmetic rules."

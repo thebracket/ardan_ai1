@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust Service Endpoint Testing"
+  short_description: "Run Docker and OpenAPI endpoint tests"
+  default_prompt: "Use $rust-service-endpoint-testing to test changed Rust service web endpoints in Docker via OpenAPI and curl."

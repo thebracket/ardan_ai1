@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="layout">
+    <section class="card">
+      <div class="inline-actions" style="justify-content: space-between;">
+        <div>
+          <h2>Edit Book</h2>
+          <p class="meta">Book #{{ book.id }}</p>
+        </div>
+        <a class="button" href="/admin/books">Back to books</a>
+      </div>
+
+      <form method="post" action="/admin/books/{{ book.id }}/update" class="form-grid">
+        <div class="grid">
+          <div>
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" value="{{ book.title }}" required>
+          </div>
+          <div>
+            <label for="sub_title">Sub-title</label>
+            <input id="sub_title" name="sub_title" type="text" value="{{ book.sub_title }}">
+          </div>
+          <div>
+            <label for="isbn">ISBN</label>
+            <input id="isbn" name="isbn" type="text" value="{{ book.isbn }}">
+          </div>
+        </div>
+        <div>
+          <label for="description">Description</label>
+          <textarea id="description" name="description">{{ book.description }}</textarea>
+        </div>
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">Save book</button>
+        </div>
+      </form>
+
+      <form method="post" action="/admin/books/{{ book.id }}/delete" style="margin-top: 1rem;">
+        <button class="button button-danger" type="submit">Delete book</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Authors</h2>
+      <div class="stack">
+        {% if book.authors.is_empty() %}
+          <p class="empty">This book has no author associations yet.</p>
+        {% else %}
+          {% for author in book.authors %}
+            <div class="list-item inline-actions" style="justify-content: space-between;">
+              <strong>{{ author.name }}</strong>
+              <form method="post" action="/admin/books/{{ book.id }}/authors/{{ author.id }}/delete">
+                <button class="button button-danger" type="submit">Remove</button>
+              </form>
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        <form method="post" action="/admin/books/{{ book.id }}/authors" class="form-grid">
+          <div>
+            <label for="author_id">Add author</label>
+            <select id="author_id" name="author_id">
+              {% for author in available_authors %}
+                <option value="{{ author.id }}">{{ author.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-actions">
+            <button class="button" type="submit">Associate author</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Tags</h2>
+      <div class="stack">
+        {% if current_tags.is_empty() %}
+          <p class="empty">This book has no tag associations yet.</p>
+        {% else %}
+          {% for tag in current_tags %}
+            <div class="list-item inline-actions" style="justify-content: space-between;">
+              <strong>#{{ tag.tag }}</strong>
+              <form method="post" action="/admin/books/{{ book.id }}/tags/{{ tag.id }}/delete">
+                <button class="button button-danger" type="submit">Remove</button>
+              </form>
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        <form method="post" action="/admin/books/{{ book.id }}/tags" class="form-grid">
+          <div>
+            <label for="tag">Add tag</label>
+            <input id="tag" name="tag" type="text" placeholder="fantasy" required>
+          </div>
+          <div class="form-actions">
+            <button class="button" type="submit">Associate tag</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+{% endblock %}

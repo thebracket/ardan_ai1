@@ -1,0 +1,19 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "bookstore-infra-sqlite"
+rust-version.workspace = true
+version.workspace = true
+
+[dependencies]
+argon2.workspace = true
+async-trait.workspace = true
+bookstore-domain = { path = "../bookstore-domain" }
+rand.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true

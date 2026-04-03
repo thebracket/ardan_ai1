@@ -1,0 +1,11 @@
+manual/book
+
+# The various repos
+
+./bookstore/bookstore3/target
+./bookstore/bookstore1/target
+./bookstore/bookstore2/target
+./hello/hello_ai2/target
+./hello/hello_ai1/target
+./hello/hello_ai3/target
+./hello/hello_human/target

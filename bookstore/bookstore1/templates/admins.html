@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="layout">
+    <section class="card">
+      <h2>Create Admin User</h2>
+      <form method="post" action="/admin/admins" class="form-grid">
+        <div class="grid">
+          <div>
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" required>
+          </div>
+          <div>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">Create admin user</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Admin Users</h2>
+      <div class="list">
+        {% if admins.is_empty() %}
+          <p class="empty">No admin users have been added yet.</p>
+        {% else %}
+          {% for admin in admins %}
+            <article class="list-item inline-actions" style="justify-content: space-between;">
+              <div>
+                <h3>{{ admin.username }}</h3>
+                <p class="meta">Admin #{{ admin.id }}</p>
+              </div>
+              <a class="button" href="/admin/admins/{{ admin.id }}">Edit</a>
+            </article>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </section>
+  </div>
+{% endblock %}

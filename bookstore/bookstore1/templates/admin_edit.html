@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="layout">
+    <section class="card">
+      <div class="inline-actions" style="justify-content: space-between;">
+        <div>
+          <h2>Edit Admin User</h2>
+          <p class="meta">Admin #{{ detail.admin.id }}</p>
+        </div>
+        <a class="button" href="/admin/admins">Back to admins</a>
+      </div>
+
+      <form method="post" action="/admin/admins/{{ detail.admin.id }}/update" class="form-grid">
+        <div class="grid">
+          <div>
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" value="{{ detail.admin.username }}" required>
+          </div>
+          <div>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="Leave blank to keep the current password">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">Save admin user</button>
+        </div>
+      </form>
+
+      {% if detail.is_current_admin %}
+        <p class="meta">The account currently signed in cannot be deleted from this session.</p>
+      {% else %}
+        <form method="post" action="/admin/admins/{{ detail.admin.id }}/delete" style="margin-top: 1rem;">
+          <button class="button button-danger" type="submit">Delete admin user</button>
+        </form>
+      {% endif %}
+    </section>
+  </div>
+{% endblock %}

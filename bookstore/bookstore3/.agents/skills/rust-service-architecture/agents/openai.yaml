@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust Service Architecture"
+  short_description: "Shape Rust workspace and service structure"
+  default_prompt: "Use $rust-service-architecture to shape a Rust workspace, service boundary, or backend architecture change."

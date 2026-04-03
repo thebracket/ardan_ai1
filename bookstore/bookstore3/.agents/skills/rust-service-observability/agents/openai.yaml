@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust Service Observability"
+  short_description: "Apply Rust logging, tracing, and errors"
+  default_prompt: "Use $rust-service-observability to apply Rust service logging, tracing, OpenTelemetry, and error-handling rules."

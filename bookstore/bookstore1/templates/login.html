@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="card" style="max-width: 30rem; margin: 0 auto;">
+    <h2>Admin Login</h2>
+    <p class="meta">Use the seeded development account or another admin user from the database.</p>
+    <form method="post" action="/admin/login" class="form-grid">
+      <div>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" value="{{ username }}" autocomplete="username" required>
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="form-actions">
+        <button class="button button-primary" type="submit">Sign in</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

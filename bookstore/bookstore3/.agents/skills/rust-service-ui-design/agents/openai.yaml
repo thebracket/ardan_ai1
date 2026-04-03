@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust Service UI Design"
+  short_description: "Apply Rust UI design rules"
+  default_prompt: "Use $rust-service-ui-design to apply Rust service user interface layout, accessibility, and frontend design rules."

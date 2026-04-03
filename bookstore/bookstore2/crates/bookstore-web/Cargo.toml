@@ -1,0 +1,23 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "bookstore-web"
+rust-version.workspace = true
+version.workspace = true
+
+[dependencies]
+askama.workspace = true
+axum.workspace = true
+axum-extra.workspace = true
+base64.workspace = true
+bookstore-application = { path = "../bookstore-application" }
+bookstore-domain = { path = "../bookstore-domain" }
+hmac.workspace = true
+http.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+uuid.workspace = true

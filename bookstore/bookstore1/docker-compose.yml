@@ -1,0 +1,18 @@
+services:
+  bookstore:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      APP_ENV: development
+      BIND_ADDRESS: 0.0.0.0:3000
+      DATABASE_URL: sqlite:///data/bookstore.db
+      JWT_SECRET: dev_jwt_secret
+      SECURE_COOKIES: "false"
+    volumes:
+      - bookstore-data:/data
+
+volumes:
+  bookstore-data:

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if is_new %}Create Book{% else %}Edit Book{% endif %}</title>
+    <style>
+        body { font-family: Georgia, serif; background: #eef4f2; color: #203131; margin: 0; }
+        header, main { max-width: 68rem; margin: 0 auto; padding: 1.5rem; }
+        nav a { margin-right: 1rem; color: #1d5b57; text-decoration: none; font-weight: 600; }
+        .card { background: white; border-radius: 1rem; padding: 1.5rem; box-shadow: 0 18px 36px rgba(32, 49, 49, 0.12); }
+        .grid { display: grid; gap: 1rem; grid-template-columns: 2fr 1fr; }
+        label { display: block; margin-top: 1rem; font-weight: 600; }
+        input[type="text"], textarea { width: 100%; padding: 0.7rem; margin-top: 0.35rem; border-radius: 0.6rem; border: 1px solid #9cc0bc; box-sizing: border-box; }
+        textarea { min-height: 12rem; }
+        .checkboxes label { font-weight: 400; display: flex; align-items: center; gap: 0.5rem; }
+        .error { background: #fde8e6; color: #8a281d; padding: 0.75rem; border-radius: 0.6rem; }
+        .tag-list span { display: inline-block; margin-right: 0.4rem; margin-bottom: 0.4rem; padding: 0.25rem 0.55rem; border-radius: 999px; background: #daeae8; }
+        .actions { margin-top: 1.25rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        button { padding: 0.8rem 1rem; border: none; border-radius: 0.6rem; background: #1d5b57; color: white; cursor: pointer; }
+        .danger { background: #8a281d; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>{% if is_new %}Create Book{% else %}Edit Book{% endif %}</h1>
+    <p>Signed in as {{ admin.username }}</p>
+    <nav>
+        <a href="/admin/books">Books</a>
+        <a href="/admin/authors">Authors</a>
+        <a href="/admin/admins">Admins</a>
+    </nav>
+</header>
+<main>
+    <div class="card">
+        {% if let Some(error) = error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+        {% if is_new %}
+        <form method="post" action="/admin/books/new">
+        {% else %}
+        {% match book_id %}
+        {% when Some with (book_id) %}
+        <form method="post" action="/admin/books/{{ book_id }}">
+        {% when None %}
+        <form method="post" action="/admin/books/new">
+        {% endmatch %}
+        {% endif %}
+            <div class="grid">
+                <div>
+                    <label for="title">Title</label>
+                    <input id="title" name="title" value="{{ title }}" required>
+
+                    <label for="subtitle">Sub-title</label>
+                    <input id="subtitle" name="subtitle" value="{{ subtitle }}">
+
+                    <label for="isbn">ISBN</label>
+                    <input id="isbn" name="isbn" value="{{ isbn }}" required>
+
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" required>{{ description }}</textarea>
+
+                    <label for="tags">Tags</label>
+                    <input id="tags" name="tags" value="{{ tags_text }}" placeholder="rust, fiction, backend">
+                </div>
+                <div>
+                    <h2>Authors</h2>
+                    <div class="checkboxes">
+                        {% for author in authors %}
+                        <label>
+                            <input type="checkbox" name="author_ids" value="{{ author.id }}" {% if author_selected(author.id) %}checked{% endif %}>
+                            <span>{{ author.name }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                    <h2>Known Tags</h2>
+                    <div class="tag-list">
+                        {% for tag in tags %}
+                        <span>{{ tag.tag }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="actions">
+                <button type="submit">{% if is_new %}Create{% else %}Save{% endif %}</button>
+                <a href="/admin/books">Back</a>
+            </div>
+        </form>
+        {% if !is_new %}
+        {% match book_id %}
+        {% when Some with (book_id) %}
+        <form method="post" action="/admin/books/{{ book_id }}/delete">
+            <div class="actions">
+                <button class="danger" type="submit">Delete Book</button>
+            </div>
+        </form>
+        {% when None %}
+        {% endmatch %}
+        {% endif %}
+    </div>
+</main>
+</body>
+</html>

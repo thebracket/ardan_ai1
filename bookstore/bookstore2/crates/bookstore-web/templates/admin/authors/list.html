@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Authors</title>
+    <style>
+        body { font-family: Georgia, serif; background: #f6f2ea; color: #2e2921; margin: 0; }
+        header, main { max-width: 64rem; margin: 0 auto; padding: 1.5rem; }
+        nav a { margin-right: 1rem; color: #734f2f; text-decoration: none; font-weight: 600; }
+        .grid { display: grid; gap: 1.25rem; grid-template-columns: 2fr 1fr; }
+        .card { background: white; border-radius: 1rem; padding: 1.25rem; box-shadow: 0 18px 36px rgba(46, 41, 33, 0.12); }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 0.8rem; border-bottom: 1px solid #ece2d5; text-align: left; }
+        label { display: block; margin-top: 1rem; font-weight: 600; }
+        input { width: 100%; padding: 0.7rem; margin-top: 0.35rem; border-radius: 0.6rem; border: 1px solid #bea78a; box-sizing: border-box; }
+        button { margin-top: 1rem; padding: 0.8rem 1rem; border: none; border-radius: 0.6rem; background: #734f2f; color: white; cursor: pointer; }
+        .error { background: #fde8e6; color: #8a281d; padding: 0.75rem; border-radius: 0.6rem; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Authors</h1>
+    <p>Signed in as {{ admin.username }}</p>
+    <nav>
+        <a href="/admin/books">Books</a>
+        <a href="/admin/authors">Authors</a>
+        <a href="/admin/admins">Admins</a>
+    </nav>
+</header>
+<main class="grid">
+    <section class="card">
+        <table>
+            <thead>
+            <tr><th>Name</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+            {% for author in authors %}
+            <tr>
+                <td>{{ author.name }}</td>
+                <td><a href="/admin/authors/{{ author.id }}">Edit</a></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </section>
+    <section class="card">
+        <h2>Create Author</h2>
+        {% if let Some(error) = error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+        <form method="post" action="/admin/authors">
+            <label for="name">Name</label>
+            <input id="name" name="name" value="{{ create_name }}" required>
+            <button type="submit">Create</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

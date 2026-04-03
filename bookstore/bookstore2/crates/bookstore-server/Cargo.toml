@@ -1,0 +1,22 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "bookstore-server"
+rust-version.workspace = true
+version.workspace = true
+
+[dependencies]
+axum.workspace = true
+bookstore-application = { path = "../bookstore-application" }
+bookstore-infra-sqlite = { path = "../bookstore-infra-sqlite" }
+bookstore-web = { path = "../bookstore-web" }
+dotenvy.workspace = true
+opentelemetry.workspace = true
+opentelemetry-otlp.workspace = true
+opentelemetry_sdk.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-opentelemetry.workspace = true
+tracing-subscriber.workspace = true

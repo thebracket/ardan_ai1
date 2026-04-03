@@ -1,0 +1,12 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "bookstore-application"
+rust-version.workspace = true
+version.workspace = true
+
+[dependencies]
+bookstore-domain = { path = "../bookstore-domain" }
+thiserror.workspace = true
+tracing.workspace = true
+uuid.workspace = true

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admins</title>
+    <style>
+        body { font-family: Georgia, serif; background: #eef3f6; color: #25313c; margin: 0; }
+        header, main { max-width: 72rem; margin: 0 auto; padding: 1.5rem; }
+        nav a { margin-right: 1rem; color: #365f82; text-decoration: none; font-weight: 600; }
+        .grid { display: grid; gap: 1.25rem; grid-template-columns: 2fr 1fr; }
+        .card { background: white; border-radius: 1rem; padding: 1.25rem; box-shadow: 0 18px 36px rgba(37, 49, 60, 0.12); }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 0.8rem; border-bottom: 1px solid #dce5eb; text-align: left; }
+        label { display: block; margin-top: 1rem; font-weight: 600; }
+        input { width: 100%; padding: 0.7rem; margin-top: 0.35rem; border-radius: 0.6rem; border: 1px solid #9fb8cf; box-sizing: border-box; }
+        button { margin-top: 1rem; padding: 0.8rem 1rem; border: none; border-radius: 0.6rem; background: #365f82; color: white; cursor: pointer; }
+        .error { background: #fde8e6; color: #8a281d; padding: 0.75rem; border-radius: 0.6rem; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Admins</h1>
+    <nav>
+        <a href="/admin/books">Books</a>
+        <a href="/admin/authors">Authors</a>
+        <a href="/admin/admins">Admins</a>
+    </nav>
+</header>
+<main class="grid">
+    <section class="card">
+        <table>
+            <thead>
+            <tr><th>Username</th><th>Password Change Required</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+            {% for item in admins %}
+            <tr>
+                <td>{{ item.username }}{% if item.id == admin.id %} (you){% endif %}</td>
+                <td>{% if item.must_change_password %}Yes{% else %}No{% endif %}</td>
+                <td><a href="/admin/admins/{{ item.id }}">Edit</a></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </section>
+    <section class="card">
+        <h2>Create Admin</h2>
+        {% if let Some(error) = error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+        <form method="post" action="/admin/admins">
+            <label for="username">Username</label>
+            <input id="username" name="username" value="{{ create_username }}" required>
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required>
+            <button type="submit">Create</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>
